@@ -1,0 +1,18 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Song {
+  id            String   @id @default(uuid())
+  title         String
+  artist        String
+  searchName    String
+  coverImageUrl String
+  audioUrl      String
+  createdAt     DateTime @default(now())
+}
