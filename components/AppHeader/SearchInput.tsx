@@ -29,7 +29,7 @@ export const SearchInput = () => {
                     }`}
             >
                 <Input
-                    placeholder="Tìm tên bài hát..."
+                    placeholder="Search your song..."
                     className="mr-2"
                     autoFocus={expanded}
                     onPressEnter={(e) => handleSearch(e.currentTarget.value)}

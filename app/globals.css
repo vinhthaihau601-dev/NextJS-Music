@@ -1,23 +1,33 @@
 @import "tailwindcss";
 
+.dark img[alt="DPR IAN Music Player"] {
+  filter: invert(1);
+}
+
+
+/* 1. Định nghĩa Palette màu hệ thống */
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
-/* Lưu ý: Đảm bảo class .dark nằm ở thẻ <html> để antd components nhận diện tốt nhất */
+/* Định nghĩa màu cho dark mode */
 .dark {
-  --background: #0f172a; /* Slate-900 nhìn sẽ "xịn" hơn đen tuyền */
+  --background: #0f172a;
   --foreground: #ffffff;
 }
 
-.dark img[alt="DPR IAN Music Player"] {
-  filter: invert(1);
+/* 2. Đưa vào hệ thống Theme của v4 */
+@theme {
+  --color-app-bg: var(--background);
+  --color-app-text: var(--foreground);
 }
 
+/* 3. Đăng ký Custom Variant cho Dark Mode (Ép dùng class .dark) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
-  /* 1. Sửa lỗi Full Screen & Căn chỉnh nền */
-  html, body, #root {
+  html, body {
     height: 100%;
     min-height: 100vh;
     margin: 0;
@@ -30,19 +40,13 @@
     transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out !important;
   }
 
-  /* 2. Sửa lỗi Ant Design Layout che mất nền của Body */
-  .ant-layout, 
-  .ant-layout-sider, 
-  .ant-layout-header, 
-  .ant-layout-content, 
-  .ant-layout-footer {
+  /* Đồng bộ với Ant Design */
+  .ant-layout, .ant-layout-header, .ant-layout-footer, .ant-layout-content {
     background-color: var(--background) !important;
     color: var(--foreground) !important;
     transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out !important;
-    min-height: auto; /* Để content tự nở theo flex-grow */
   }
 
-  /* Đảm bảo layout chính phủ kín 100vh */
   .ant-layout {
     min-height: 100vh !important;
     display: flex;

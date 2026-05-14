@@ -11,23 +11,94 @@ export default async function SongsPage({
     const filters = await searchParams;
     const searchValue = filters.search || "";
 
-    // Nếu Prisma lỗi ở đây, Next.js sẽ tự động bắt được và chuyển sang file error.tsx
     const songs = await prisma.song.findMany({
         where: {
             OR: [
-                { title: { contains: searchValue, mode: "insensitive" } },
-                { artist: { contains: searchValue, mode: "insensitive" } },
+                {
+                    title: {
+                        contains: searchValue,
+                        mode: "insensitive",
+                    },
+                },
+                {
+                    artist: {
+                        contains: searchValue,
+                        mode: "insensitive",
+                    },
+                },
             ],
         },
-        orderBy: { createdAt: "desc" },
+        orderBy: {
+            createdAt: "desc",
+        },
     });
 
     return (
-        <div className="p-5 mb-4">
+        <div
+            className="
+                min-h-screen
+                p-6
+
+                bg-linear-to-br
+                from-red-50
+                via-pink-100
+                to-white
+
+                dark:from-[#0f172a]
+                dark:via-[#111827]
+                dark:to-[#1e293b]
+            "
+        >
             <StoreInitializer songs={songs} />
-            <div className="w-full flex justify-end mb-4">
-                <SearchInput />
+
+            {/* Header */}
+            <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <p
+                        className="
+                            uppercase
+                            tracking-[0.25em]
+                            text-xs
+                            font-semibold
+                            mb-2
+
+                            text-red-500
+                            dark:text-red-400
+                        "
+                    >
+                        Music Library
+                    </p>
+
+                    <h1
+                        className="
+                            text-4xl
+                            font-black
+
+                            text-gray-900
+                            dark:text-white
+                        "
+                    >
+                        Song Collection
+                    </h1>
+
+                    <p
+                        className="
+                            mt-2
+                            text-sm
+
+                            text-gray-500
+                            dark:text-gray-400
+                        "
+                    >
+                        Browse and manage your uploaded tracks.
+                    </p>
+                </div>
+
+                <div className="w-full md:w-[320px] flex items-center justify-end">
+                    <SearchInput />
+                </div>
             </div>
+
             <SongLists />
         </div>
     );

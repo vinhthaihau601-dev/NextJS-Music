@@ -24,9 +24,7 @@ export default function ToggleTheme() {
 		<Button
 			shape="circle"
 			icon={theme !== "light" ? <SunOutlined /> : <MoonOutlined />}
-			variant="dashed"
-			color={theme !== "light" ? "yellow" : "default"}
-			ghost
+			color="default"
 			onClick={handleToggleTheme}
 		/>
 	);
